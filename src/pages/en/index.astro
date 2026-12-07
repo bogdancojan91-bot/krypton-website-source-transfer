@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui } from '../../i18n/content';
+const lang = 'en';
+---
+<BaseLayout lang={lang} title="Your private digital space" description="KRYPTON is a digital ecosystem project focused on privacy, security and user control.">
+  <section class="home-hero container">
+    <p class="eyebrow">PRIVATE DIGITAL ECOSYSTEM</p>
+    <h1>Your private<br /><span>digital space.</span></h1>
+    <p class="lead">KRYPTON is a digital ecosystem project being developed with a focus on privacy, security and user control.</p>
+    <a class="button button-primary" href="/en/ecosystem/">{ui.en.explore}</a>
+  </section>
+  <section class="simple-explain container" aria-labelledby="simple-explain-title">
+    <div class="simple-explain-copy">
+      <p class="eyebrow">KRYPTON, IN SIMPLE WORDS</p>
+      <h2 id="simple-explain-title">Imagine the internet is a big city.</h2>
+      <p>KRYPTON is a personal digital space we are building. Just as you have your own room, here you should decide what to show others and who is allowed in.</p>
+      <p>We want your data to be protected and your choices to stay yours. <strong>KRYPTON is still in development.</strong></p>
+    </div>
+    <div class="simple-explain-mark" aria-hidden="true"><span>K</span><small>YOUR SPACE<br />YOUR RULES</small></div>
+  </section>
+  <section class="home-grid container">
+    <a class="feature-card" href="/en/mission/"><span>01 / MISSION</span><h2>Our Mission</h2><p>Privacy and security as design principles.</p></a>
+    <a class="feature-card" href="/en/ecosystem/"><span>02 / ECOSYSTEM</span><h2>The Ecosystem</h2><p>SOLO, BRIDGE and WORLDS — different KRYPTON directions.</p></a>
+    <a class="feature-card" href="/en/security/"><span>03 / SECURITY</span><h2>Security</h2><p>Zero Trust, FORTRESS 24 and AID Encryption.</p></a>
+  </section>
+  <section class="release-strip container"><div><p class="eyebrow">PLANNED TARGET</p><h2>KRYPTON 1.0</h2><p>6 December 2027 — a planning target, not a release guarantee.</p></div><a class="button button-secondary" href="/en/release/">Learn More</a></section>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageContent from '../components/PageContent.astro';
+import { content, slugs } from '../i18n/content';
+import type { PageSlug } from '../i18n/content';
+export function getStaticPaths() { return slugs.map((slug) => ({ params: { slug } })); }
+const slug = Astro.params.slug as PageSlug;
+const page = content.ru[slug];
+---
+<BaseLayout lang="ru" title={page.title} description={page.description} slug={slug}>
+  <PageContent content={page} />
+</BaseLayout>

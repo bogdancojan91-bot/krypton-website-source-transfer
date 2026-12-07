@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { navItems, ui, type Lang, type PageSlug } from '../i18n/content';
+const { lang, title, description, slug = null } = Astro.props as { lang: Lang; title: string; description: string; slug?: PageSlug | null };
+const t = ui[lang];
+const homePath = lang === 'ru' ? '/' : '/en/';
+const alternatePath = lang === 'ru' ? (slug ? `/en/${slug}/` : '/en/') : (slug ? `/${slug}/` : '/');
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const pageTitle = `${title} — KRYPTON`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07090F" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KRYPTON" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{lang === 'ru' ? 'Перейти к содержимому' : 'Skip to content'}</a>
+    <header class="site-header">
+      <a class="brand" href={homePath} aria-label="KRYPTON home">KRYPTON<span>◆</span></a>
+      <nav class="main-nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
+        <a href={homePath} aria-current={slug === null ? 'page' : undefined}>{t.home}</a>
+        {navItems.map((item) => <a href={`${lang === 'ru' ? '' : '/en'}/${item.slug}/`} aria-current={slug === item.slug ? 'page' : undefined}>{t[item.key]}</a>)}
+      </nav>
+      <div class="header-actions">
+        <a class="language-switch" href={alternatePath} aria-label={`${t.language}: ${lang === 'ru' ? 'English' : 'Русский'}`}>{lang === 'ru' ? 'EN' : 'RU'}</a>
+        <details class="mobile-menu">
+          <summary aria-label={lang === 'ru' ? 'Открыть меню' : 'Open menu'}><span></span><span></span><span></span></summary>
+          <nav aria-label={lang === 'ru' ? 'Мобильная навигация' : 'Mobile navigation'}>
+            <a href={homePath}>{t.home}</a>
+            {navItems.map((item) => <a href={`${lang === 'ru' ? '' : '/en'}/${item.slug}/`}>{t[item.key]}</a>)}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <a class="brand" href={homePath}>KRYPTON<span>◆</span></a>
+      <p>{t.footer}</p>
+      <small>© {new Date().getFullYear()} KRYPTON. Development in progress.</small>
+    </footer>
+  </body>
+</html>

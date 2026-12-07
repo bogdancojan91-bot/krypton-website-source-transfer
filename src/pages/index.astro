@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/content';
+const lang = 'ru';
+---
+<BaseLayout lang={lang} title="Твоё личное цифровое пространство" description="KRYPTON — проект цифровой экосистемы с фокусом на приватность, безопасность и контроль пользователя.">
+  <section class="home-hero container">
+    <p class="eyebrow">PRIVATE DIGITAL ECOSYSTEM</p>
+    <h1>Твоё личное<br /><span>цифровое пространство.</span></h1>
+    <p class="lead">KRYPTON — проект цифровой экосистемы, создаваемой с акцентом на приватность, безопасность и контроль пользователя.</p>
+    <a class="button button-primary" href="/ecosystem/">{ui.ru.explore}</a>
+  </section>
+  <section class="simple-explain container" aria-labelledby="simple-explain-title">
+    <div class="simple-explain-copy">
+      <p class="eyebrow">ПРОСТО О KRYPTON</p>
+      <h2 id="simple-explain-title">Представь, что интернет — это большой город.</h2>
+      <p>KRYPTON — это личное цифровое пространство, которое мы строим. Как у тебя есть своя комната, здесь ты должен сам решать, что показывать другим и кому разрешать доступ.</p>
+      <p>Мы хотим, чтобы твои данные были под защитой, а решения оставались за тобой. <strong>KRYPTON ещё разрабатывается.</strong></p>
+    </div>
+    <div class="simple-explain-mark" aria-hidden="true"><span>K</span><small>ТВОЁ ПРОСТРАНСТВО<br />ТВОИ ПРАВИЛА</small></div>
+  </section>
+  <section class="home-grid container">
+    <a class="feature-card" href="/mission/"><span>01 / MISSION</span><h2>Наша миссия</h2><p>Приватность и безопасность как принципы проектирования.</p></a>
+    <a class="feature-card" href="/ecosystem/"><span>02 / ECOSYSTEM</span><h2>Экосистема</h2><p>SOLO, BRIDGE и WORLDS — разные направления KRYPTON.</p></a>
+    <a class="feature-card" href="/security/"><span>03 / SECURITY</span><h2>Безопасность</h2><p>Zero Trust, FORTRESS 24 и AID Encryption.</p></a>
+  </section>
+  <section class="release-strip container"><div><p class="eyebrow">PLANNED TARGET</p><h2>KRYPTON 1.0</h2><p>6 декабря 2027 года — плановый ориентир, не гарантия выпуска.</p></div><a class="button button-secondary" href="/release/">Подробнее</a></section>
+</BaseLayout>
